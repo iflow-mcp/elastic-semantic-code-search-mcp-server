@@ -41,6 +41,13 @@ if (elasticsearchConfig.cloudId) {
     };
   }
   client = new Client(clientOptions);
+} else if (process.env.IFLOW_TEST_MODE === 'true') {
+  // Test mode: create a mock client for testing without Elasticsearch
+  client = new Client({
+    ...baseOptions,
+    node: 'http://localhost:9200',
+  }) as any;
+  console.warn('[IFLOW TEST MODE] Running in test mode without Elasticsearch connection');
 } else {
   throw new Error(
     'Elasticsearch connection not configured. Please set ELASTICSEARCH_CLOUD_ID or ELASTICSEARCH_ENDPOINT.'
